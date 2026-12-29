@@ -2,7 +2,7 @@
   "topics": {
     "Network Basics": {
       "file": "topic-network-basics.pdf",
-      "count": 53,
+      "count": 57,
       "pages": 3,
       "sheets": 2,
       "fontMin": 8.8,
@@ -10,7 +10,7 @@
     },
     "Switching": {
       "file": "topic-switching.pdf",
-      "count": 18,
+      "count": 19,
       "pages": 1,
       "sheets": 1,
       "fontMin": 10.2,
@@ -18,31 +18,31 @@
     },
     "Physical Layer": {
       "file": "topic-physical-layer.pdf",
-      "count": 75,
-      "pages": 3,
+      "count": 88,
+      "pages": 4,
       "sheets": 2,
       "fontMin": 8.8,
       "keyExtraPage": false
     },
     "Data Link Layer": {
       "file": "topic-data-link-layer.pdf",
-      "count": 45,
-      "pages": 2,
-      "sheets": 1,
+      "count": 51,
+      "pages": 3,
+      "sheets": 2,
       "fontMin": 9.8,
       "keyExtraPage": false
     },
     "Flow & Error Control": {
       "file": "topic-flow-error-control.pdf",
-      "count": 48,
-      "pages": 2,
-      "sheets": 1,
+      "count": 51,
+      "pages": 3,
+      "sheets": 2,
       "fontMin": 9.6,
       "keyExtraPage": false
     },
     "MAC Layer": {
       "file": "topic-mac-layer.pdf",
-      "count": 57,
+      "count": 63,
       "pages": 3,
       "sheets": 2,
       "fontMin": 9.4,
@@ -50,7 +50,7 @@
     },
     "LAN & Topology": {
       "file": "topic-lan-topology.pdf",
-      "count": 60,
+      "count": 69,
       "pages": 3,
       "sheets": 2,
       "fontMin": 9.2,
@@ -58,15 +58,15 @@
     },
     "Network Layer": {
       "file": "topic-network-layer.pdf",
-      "count": 197,
-      "pages": 8,
-      "sheets": 4,
-      "fontMin": 8.6,
+      "count": 227,
+      "pages": 10,
+      "sheets": 5,
+      "fontMin": 8.8,
       "keyExtraPage": false
     },
     "Transport Layer": {
       "file": "topic-transport-layer.pdf",
-      "count": 82,
+      "count": 94,
       "pages": 4,
       "sheets": 2,
       "fontMin": 8.6,
@@ -74,15 +74,15 @@
     },
     "Application Layer": {
       "file": "topic-application-layer.pdf",
-      "count": 71,
-      "pages": 3,
+      "count": 91,
+      "pages": 4,
       "sheets": 2,
       "fontMin": 8.8,
       "keyExtraPage": false
     },
     "Security & Management": {
       "file": "topic-security-management.pdf",
-      "count": 83,
+      "count": 94,
       "pages": 4,
       "sheets": 2,
       "fontMin": 8.8,
