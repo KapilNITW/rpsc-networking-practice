@@ -18,7 +18,7 @@
     },
     "Physical Layer": {
       "file": "topic-physical-layer.pdf",
-      "count": 88,
+      "count": 90,
       "pages": 4,
       "sheets": 2,
       "fontMin": 8.8,
@@ -26,7 +26,7 @@
     },
     "Data Link Layer": {
       "file": "topic-data-link-layer.pdf",
-      "count": 51,
+      "count": 53,
       "pages": 3,
       "sheets": 2,
       "fontMin": 9.8,
@@ -34,7 +34,7 @@
     },
     "Flow & Error Control": {
       "file": "topic-flow-error-control.pdf",
-      "count": 51,
+      "count": 54,
       "pages": 3,
       "sheets": 2,
       "fontMin": 9.6,
@@ -42,7 +42,7 @@
     },
     "MAC Layer": {
       "file": "topic-mac-layer.pdf",
-      "count": 63,
+      "count": 64,
       "pages": 3,
       "sheets": 2,
       "fontMin": 9.4,
@@ -50,7 +50,7 @@
     },
     "LAN & Topology": {
       "file": "topic-lan-topology.pdf",
-      "count": 70,
+      "count": 74,
       "pages": 3,
       "sheets": 2,
       "fontMin": 9.2,
@@ -74,7 +74,7 @@
     },
     "Application Layer": {
       "file": "topic-application-layer.pdf",
-      "count": 93,
+      "count": 95,
       "pages": 4,
       "sheets": 2,
       "fontMin": 8.8,
@@ -82,7 +82,7 @@
     },
     "Security & Management": {
       "file": "topic-security-management.pdf",
-      "count": 96,
+      "count": 98,
       "pages": 4,
       "sheets": 2,
       "fontMin": 8.8,
