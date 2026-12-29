@@ -2,7 +2,7 @@
   "topics": {
     "Network Basics": {
       "file": "topic-network-basics.pdf",
-      "count": 57,
+      "count": 59,
       "pages": 3,
       "sheets": 2,
       "fontMin": 8.8,
@@ -50,7 +50,7 @@
     },
     "LAN & Topology": {
       "file": "topic-lan-topology.pdf",
-      "count": 69,
+      "count": 70,
       "pages": 3,
       "sheets": 2,
       "fontMin": 9.2,
@@ -58,7 +58,7 @@
     },
     "Network Layer": {
       "file": "topic-network-layer.pdf",
-      "count": 227,
+      "count": 230,
       "pages": 10,
       "sheets": 5,
       "fontMin": 8.8,
@@ -66,7 +66,7 @@
     },
     "Transport Layer": {
       "file": "topic-transport-layer.pdf",
-      "count": 94,
+      "count": 96,
       "pages": 4,
       "sheets": 2,
       "fontMin": 8.6,
@@ -74,7 +74,7 @@
     },
     "Application Layer": {
       "file": "topic-application-layer.pdf",
-      "count": 91,
+      "count": 93,
       "pages": 4,
       "sheets": 2,
       "fontMin": 8.8,
@@ -82,7 +82,7 @@
     },
     "Security & Management": {
       "file": "topic-security-management.pdf",
-      "count": 94,
+      "count": 96,
       "pages": 4,
       "sheets": 2,
       "fontMin": 8.8,
