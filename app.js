@@ -74,15 +74,21 @@ function examGroup(q){let e=q.exam||'';return /GATE/i.test(e)?'GATE':/UGC.*NET|N
 function bankList(){let x=BANK;if(view==='stateprog')x=BANK.filter(q=>q.otherProgrammer&&((filter.state||'All states')==='All states'||q.programmerState===filter.state)&&((filter.year||'All years')==='All years'||String(q.year)===String(filter.year)));if(view==='teaching')x=BANK.filter(q=>q.teachingExam&&((filter.state||'All states')==='All states'||q.teachingState===filter.state)&&((filter.year||'All years')==='All years'||String(q.year)===String(filter.year)));if(view==='flagged')x=flaggedList();if(view==='outofsyllabus')x=outOfSyllabusList();if(view==='wrong')x=Object.entries(S.wrong).filter(([id,v])=>filter.mode==='Mastered'?v.mastered:filter.mode==='All questions'||!v.mastered).map(([id])=>BYID.get(id)).filter(Boolean).sort((a,b)=>S.wrong[b.id].last-S.wrong[a.id].last);return x.filter(q=>(!filter.syllabusOnly||!isOutOfSyllabus(q.id))&&(filter.topic==='All topics'||q.topic===filter.topic||q.topics?.includes(filter.topic))&&(filter.exam==='All exams'||examGroup(q)===filter.exam||q.exam===filter.exam)&&(view==='flagged'||view==='outofsyllabus'||view==='wrong'||filter.mode==='All questions'||filter.mode==='Priority 500'&&q.priority||filter.mode==='Unattempted'&&!S.practiced[q.id]||filter.mode==='Incorrect'&&S.practiced[q.id]?.correct===false||filter.mode==='Correct'&&S.practiced[q.id]?.correct===true||filter.mode==='Repeated exams'&&(q.appearances?.length>1||q.repeatGroup))&&(!filter.search||[q.stem,q.exam,q.topic,q.explanation].join(' ').toLowerCase().includes(filter.search.toLowerCase())))}
 
 const TOPIC_PRINT={"topics":{"Network Basics":{"file":"topic-network-basics.pdf","count":59,"pages":3,"sheets":2},"Switching":{"file":"topic-switching.pdf","count":19,"pages":1,"sheets":1},"Physical Layer":{"file":"topic-physical-layer.pdf","count":91,"pages":4,"sheets":2},"Data Link Layer":{"file":"topic-data-link-layer.pdf","count":53,"pages":3,"sheets":2},"Flow & Error Control":{"file":"topic-flow-error-control.pdf","count":56,"pages":3,"sheets":2},"MAC Layer":{"file":"topic-mac-layer.pdf","count":64,"pages":3,"sheets":2},"LAN & Topology":{"file":"topic-lan-topology.pdf","count":75,"pages":3,"sheets":2},"Network Layer":{"file":"topic-network-layer.pdf","count":235,"pages":10,"sheets":5},"Transport Layer":{"file":"topic-transport-layer.pdf","count":98,"pages":4,"sheets":2},"Application Layer":{"file":"topic-application-layer.pdf","count":95,"pages":4,"sheets":2},"Security & Management":{"file":"topic-security-management.pdf","count":98,"pages":4,"sheets":2}},"chapters":{}};
+function combinedPracticeLink(base,rows,filename,label){
+ const values=Object.values(rows||{});if(!values.length)return '';
+ const count=values.reduce((n,x)=>n+x.count,0),pages=values.reduce((n,x)=>n+x.pages,0);
+ return '<a class="button" href="'+base+filename+'" download>'+label+' ('+count+' Q · '+pages+' sides)</a>';
+}
 function topicPDFLinks(){
  if(view==='teaching')return teachingPDFLinks();if(view==='stateprog')return stateProgrammerPDFLinks();if(view!=='practice')return '';
  const base=location.protocol==='file:'?'https://kapilnitw.github.io/rpsc-networking-practice/topic-pdfs/':'topic-pdfs/';
- const links=[];const topic=TOPIC_PRINT.topics[filter.topic],chapter=TOPIC_PRINT.chapters[filter.chapter];
+ const links=[combinedPracticeLink(base,TOPIC_PRINT.topics,'all-practice.pdf','Download All Practice PDFs')];const topic=TOPIC_PRINT.topics[filter.topic],chapter=TOPIC_PRINT.chapters[filter.chapter];
+ if(Object.keys(TOPIC_PRINT.chapters||{}).length)links.push(combinedPracticeLink(base,TOPIC_PRINT.chapters,'all-chapters.pdf','Download All Chapters PDF'));
  const link=(row,label)=>'<a class="button secondary" href="'+base+esc(row.file)+'" download>'+label+' ('+row.count+' Q · '+row.pages+' sides)</a>';
  if(topic)links.push(link(topic,'Download Topic PDF'));
  if(chapter)links.push(link(chapter,'Download Chapter PDF'));
  links.push('<a class="button secondary" href="'+base+'index.html">All Topic PDFs ↗</a>');
- return '<div class="bar" style="flex-wrap:wrap;gap:8px;margin:8px 0">'+links.join(' ')+'<span class="small">'+(topic||chapter?'PDF includes all PYQs in the selected topic/chapter (not limited to priority/search filters).':'Select a topic to download its complete practice PDF.')+' Print double-sided, long-edge flip.</span></div>';
+ return '<div class="bar" style="flex-wrap:wrap;gap:8px;margin:8px 0">'+links.join(' ')+'<span class="small">'+(topic||chapter?'PDF includes all PYQs in the selected topic/chapter (not limited to priority/search filters).':'Select a topic to download its complete practice PDF.')+' Combined booklet has topic headings and a key after every topic. Print double-sided, long-edge flip.</span></div>';
 }
 
 
@@ -94,7 +100,7 @@ function stateProgrammerFilters(){
 }
 function stateProgrammerPDFLinks(){
  const base=location.protocol==='file:'?'https://kapilnitw.github.io/rpsc-networking-practice/state-programmer-pdfs/':'state-programmer-pdfs/';
- const row=STATE_PRINT[filter.topic];return '<div class="bar" style="flex-wrap:wrap;gap:8px;margin:8px 0">'+(row?'<a class="button secondary" href="'+base+esc(row.file)+'" download>Download Other State Topic PDF ('+row.count+' Q)</a>':'')+'<a class="button secondary" href="'+base+'index.html">Other State Topic PDFs ↗</a><span class="small">PDF includes all other-state Programmer PYQs for its topic; state/year filters apply to online practice.</span></div>';
+ const row=STATE_PRINT[filter.topic];return '<div class="bar" style="flex-wrap:wrap;gap:8px;margin:8px 0">'+combinedPracticeLink(base,STATE_PRINT,'all-practice.pdf','Download All Other State Practice PDFs')+(row?'<a class="button secondary" href="'+base+esc(row.file)+'" download>Download Other State Topic PDF ('+row.count+' Q)</a>':'')+'<a class="button secondary" href="'+base+'index.html">Other State Topic PDFs ↗</a><span class="small">PDF includes all other-state Programmer PYQs for its topic; state/year filters apply to online practice.</span></div>';
 }
 
 const TEACHING_PRINT={"Network Basics":{"file":"topic-network-basics.pdf","count":12,"pages":1,"sheets":1},"Physical Layer":{"file":"topic-physical-layer.pdf","count":13,"pages":1,"sheets":1},"Data Link Layer":{"file":"topic-data-link-layer.pdf","count":4,"pages":1,"sheets":1},"Flow & Error Control":{"file":"topic-flow-error-control.pdf","count":6,"pages":1,"sheets":1},"MAC Layer":{"file":"topic-mac-layer.pdf","count":7,"pages":1,"sheets":1},"LAN & Topology":{"file":"topic-lan-topology.pdf","count":17,"pages":1,"sheets":1},"Network Layer":{"file":"topic-network-layer.pdf","count":29,"pages":2,"sheets":1},"Transport Layer":{"file":"topic-transport-layer.pdf","count":10,"pages":1,"sheets":1},"Application Layer":{"file":"topic-application-layer.pdf","count":16,"pages":1,"sheets":1},"Security & Management":{"file":"topic-security-management.pdf","count":29,"pages":2,"sheets":1}};
@@ -105,7 +111,7 @@ function teachingFilters(){
 }
 function teachingPDFLinks(){
  const base=location.protocol==='file:'?'https://kapilnitw.github.io/rpsc-networking-practice/teaching-pdfs/':'teaching-pdfs/';
- const row=TEACHING_PRINT[filter.topic];return '<div class="bar" style="flex-wrap:wrap;gap:8px;margin:8px 0">'+(row?'<a class="button secondary" href="'+base+esc(row.file)+'" download>Download Teaching Topic PDF ('+row.count+' Q)</a>':'')+'<a class="button secondary" href="'+base+'index.html">Teaching Topic PDFs ↗</a><span class="small">PDF includes all teaching-exam PYQs for its topic; state/year filters apply to online practice.</span></div>';
+ const row=TEACHING_PRINT[filter.topic];return '<div class="bar" style="flex-wrap:wrap;gap:8px;margin:8px 0">'+combinedPracticeLink(base,TEACHING_PRINT,'all-practice.pdf','Download All Teaching Practice PDFs')+(row?'<a class="button secondary" href="'+base+esc(row.file)+'" download>Download Teaching Topic PDF ('+row.count+' Q)</a>':'')+'<a class="button secondary" href="'+base+'index.html">Teaching Topic PDFs ↗</a><span class="small">PDF includes all teaching-exam PYQs for its topic; state/year filters apply to online practice.</span></div>';
 }
 
 

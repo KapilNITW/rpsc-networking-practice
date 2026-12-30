@@ -1,0 +1,67 @@
+{
+  "topics": {
+    "file": "all-practice.pdf",
+    "count": 137,
+    "pages": 13,
+    "sheets": 7,
+    "topics": 11,
+    "bookmarks": [
+      [
+        1,
+        "Network Basics (4 Q)",
+        1
+      ],
+      [
+        1,
+        "Switching (1 Q)",
+        2
+      ],
+      [
+        1,
+        "Physical Layer (13 Q)",
+        3
+      ],
+      [
+        1,
+        "Data Link Layer (7 Q)",
+        4
+      ],
+      [
+        1,
+        "Flow & Error Control (3 Q)",
+        5
+      ],
+      [
+        1,
+        "MAC Layer (8 Q)",
+        6
+      ],
+      [
+        1,
+        "LAN & Topology (9 Q)",
+        7
+      ],
+      [
+        1,
+        "Network Layer (30 Q)",
+        8
+      ],
+      [
+        1,
+        "Transport Layer (15 Q)",
+        10
+      ],
+      [
+        1,
+        "Application Layer (28 Q)",
+        11
+      ],
+      [
+        1,
+        "Security & Management (19 Q)",
+        13
+      ]
+    ],
+    "bytes": 141794
+  }
+}
